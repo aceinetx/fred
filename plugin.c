@@ -1284,4 +1284,13 @@ DEF_PLUGIN_EDITOR_HOOK(
   scratch_end(scratch);
 }
 
-#include "vim-mode.h"
+#include "cool-reload.c"
+#include "vim-mode.c"
+
+DEF_PLUGIN_EDITOR_INPUT_HOOK(){
+  vim_mode_input_hook(ctx, state);
+}
+
+DEF_PLUGIN_EDITOR_INIT_HOOK(){
+  vim_mode_init_hook(ctx, from_recompile);
+}

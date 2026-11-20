@@ -238,8 +238,8 @@ disable_plugins = false
 noisy_session_info = false
 
 [system.fonts]
-fallback_fonts_folder = '/usr/share/fonts'
-current_font = ''
+fallback_fonts_folder = '/home/aceinet/.config/fred'
+current_font = '/home/aceinet/.config/fred/IntoneMonoNerdFont-Regular.ttf'
 
 [system.effects]
 audio_keystroke = []

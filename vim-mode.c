@@ -160,6 +160,9 @@ void vim_esc(EditorCtx *ctx, VimProcessorState *vim_state) {
   vim_state->repeat = 0;
   vim_state->visual_line_mode = 0;
   vim_state->visual_line_mode_origin_offset = 0;
+
+  cmd.cmd = ED_SaveRequestSave;
+  ed_push_command(ctx, &cmd);
 }
 
 // Returns false if there is more than one cursor
@@ -1268,7 +1271,7 @@ void vim_process(EditorCtx *ctx, UIState *state, VimProcessorState *vim_state,
 }
 
 // Primary hooks to engage vim behavior.
-DEF_PLUGIN_EDITOR_INPUT_HOOK() {
+void vim_mode_input_hook(EditorCtx *ctx, UIState *state){
   // Pull our data.
   EditorData data = {0};
   ed_fetch_persistent_data(ctx, &data);
@@ -1387,7 +1390,7 @@ DEF_PLUGIN_EDITOR_INPUT_HOOK() {
   scratch_end(scratch);
 }
 
-DEF_PLUGIN_EDITOR_INIT_HOOK() {
+void vim_mode_init_hook(EditorCtx *ctx, uint32_t from_recompile){
   EditorData data = {0};
   if (from_recompile) {
     ed_fetch_persistent_data(ctx, &data);
