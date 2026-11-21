@@ -10,8 +10,9 @@ typedef enum {
 
 typedef struct VimCmdNode {
   VimCmdType type;
-  union {
+  struct {
     size_t count;
+    char op;
   } as;
 } VimCmdNode;
 
@@ -49,21 +50,21 @@ void vim_mode_x_input_hook(EditorCtx *ctx, UIState *state){
   Temp scratch = scratch_begin(NULL);
 
   if(key_match(OS_KEY_A)){
-    feed_queue_info(str8_fmt(scratch.arena, "%zu", vim_state->cmds));
+    feed_queue_info(str8_fmt(scratch.arena, "%zu %p", vim_state->cmds, vim_state));
   }
 
-  if(
-    key_match(OS_KEY__0) ||
-    key_match(OS_KEY__1) ||
-    key_match(OS_KEY__2) ||
-    key_match(OS_KEY__3) ||
-    key_match(OS_KEY__4) ||
-    key_match(OS_KEY__5) ||
-    key_match(OS_KEY__6) ||
-    key_match(OS_KEY__7) ||
-    key_match(OS_KEY__8) ||
-    key_match(OS_KEY__9)
-  ){
+  int numeral = -1;    
+  if(key_match(OS_KEY__0)) numeral = 0;
+  if(key_match(OS_KEY__1)) numeral = 1;
+  if(key_match(OS_KEY__2)) numeral = 2;
+  if(key_match(OS_KEY__3)) numeral = 3;
+  if(key_match(OS_KEY__4)) numeral = 4;
+  if(key_match(OS_KEY__5)) numeral = 5;
+  if(key_match(OS_KEY__6)) numeral = 6;
+  if(key_match(OS_KEY__7)) numeral = 7;
+  if(key_match(OS_KEY__8)) numeral = 8;
+  if(key_match(OS_KEY__9)) numeral = 9;
+  if(numeral != -1){
     VimCmdNode *cmd = vim_mode_get_last_cmd(vim_state);
     if(!cmd){
       cmd = vim_mode_push_cmd(vim_state);
@@ -76,18 +77,17 @@ void vim_mode_x_input_hook(EditorCtx *ctx, UIState *state){
     }
     
     cmd->as.count *= 10;
-    if(key_match(OS_KEY__0)) cmd->as.count += 0;
-    if(key_match(OS_KEY__1)) cmd->as.count += 1;
-    if(key_match(OS_KEY__2)) cmd->as.count += 2;
-    if(key_match(OS_KEY__3)) cmd->as.count += 3;
-    if(key_match(OS_KEY__4)) cmd->as.count += 4;
-    if(key_match(OS_KEY__5)) cmd->as.count += 5;
-    if(key_match(OS_KEY__6)) cmd->as.count += 6;
-    if(key_match(OS_KEY__7)) cmd->as.count += 7;
-    if(key_match(OS_KEY__8)) cmd->as.count += 8;
-    if(key_match(OS_KEY__9)) cmd->as.count += 9;
+    cmd->as.count += numeral;
 
-    feed_queue_info(str8_fmt(scratch.arena, "%d %zu", cmd->type, cmd->as.count));
+    feed_queue_info(str8_fmt(scratch.arena, "%p %zu", cmd, cmd->as.count));
+  }
+
+  if(key_match(OS_KEY_J)){
+    VimCmdNode *cmd = vim_mode_push_cmd(vim_state);
+    cmd->type = VIM_OPERATOR;
+    cmd->as.op = 'j';
+
+    feed_queue_info(str8_fmt(scratch.arena, "%p %zu", cmd, cmd->as.op));
   }
 
   scratch_end(scratch);
@@ -103,6 +103,7 @@ void vim_mode_x_init_hook(EditorCtx *ctx, uint32_t from_recompile){
       vim_state = push_array(data.arena, VimState, 1);
       *data.data = vim_state;
     }
+    *vim_state = (VimState){0};
   } else {
     // Create the vim processor state.
     ed_new_persistent_data(ctx, &data);
