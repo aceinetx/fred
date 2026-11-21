@@ -57,14 +57,13 @@ noisy_search = false
 noisy_events = false
 noisy_flattened_events = false
 noisy_find_all = false
-font_size_px = 20
-tray_font_size = 20
+font_size_px = 16
+tray_font_size = 16
 tabstop = 4
 line_number_style = 'LineNumberStyle_Classic'
 line_rulers = []
 
 [[editor.highlights]]
-# color = 0xc586c0ff
 color = 0xffffffff
 tags = ['keyword.directive',
 'keyword.directive.define',
@@ -74,7 +73,6 @@ tags = ['keyword.directive',
 'macro.definition']
 
 [[editor.highlights]]
-# color = 0xc586c0ff
 color = 0xffffffff
 tags = ['keyword.alloc',
 'keyword.return',
@@ -86,7 +84,6 @@ tags = ['keyword.alloc',
 'keyword.coroutine.return']
 
 [[editor.highlights]]
-# color = 0x569cd6ff
 color = 0xffffffff
 tags = ['keyword',
 'keyword.operator',
@@ -94,8 +91,7 @@ tags = ['keyword',
 'tag']
 
 [[editor.highlights]]
-# color = 0x569cd6ff
-color = 0x7388A2ff
+color = 0x7388a2ff
 tags = ['variable.builtin']
 
 [[editor.highlights]]
@@ -112,7 +108,7 @@ tags = ['function.method',
 'function.method.call']
 
 [[editor.highlights]]
-color = 0x7388A2ff
+color = 0x7388a2ff
 tags = ['type',
 'type.builtin',
 'type.qualifier',
@@ -123,7 +119,7 @@ color = 0x817d82ff
 tags = ['attribute']
 
 [[editor.highlights]]
-color = 0x6EF3F3ff
+color = 0x6ef3f3ff
 tags = ['constant',
 'constant.builtin',
 'boolean',
@@ -131,17 +127,16 @@ tags = ['constant',
 'number']
 
 [[editor.highlights]]
-color = 0xEB3462FF
+color = 0xeb3462ff
 tags = ['string',
 'string.escape',
 'character']
 
 [[editor.highlights]]
-color = 0x8C8780ff
+color = 0x8c8780ff
 tags = ['comment']
 
 [[editor.highlights]]
-# color = 0xe3811cff
 color = 0xffffffff
 tags = ['operator']
 
@@ -150,8 +145,7 @@ color = 0x4ec9b0ff
 tags = ['scope.name']
 
 [[editor.highlights]]
-# color = 0xf44747ff
-color = 0x7388A2ff
+color = 0x7388a2ff
 tags = ['embedded']
 
 [diff.colors]
@@ -165,7 +159,7 @@ last_save_node_color = 0xff00ff
 external_change_node_color = 0xb11be3ff
 
 [diff.state]
-diff_font_size = 20
+diff_font_size = 16
 
 [file_explorer.colors]
 default_font_color = 0xffffffff
@@ -185,7 +179,7 @@ PB_color = 0xff0a00ff
 EB_color = 0xffffffff
 
 [file_explorer.state]
-font_size = 20
+font_size = 16
 noisy_dir_root = false
 rooted_filters = ""
 
@@ -195,7 +189,7 @@ warning = 0xe3811cff
 error = 0xff0000ff
 
 [feed.state]
-feed_font_size = 20
+feed_font_size = 16
 
 [widget.colors]
 window_border = 0xadd6ff26
@@ -220,7 +214,7 @@ active_tab_highlight = 0x98ff80
 active_selection = 0x98ffff
 
 [widget.state]
-window_title_font_size = 20
+window_title_font_size = 16
 scrollbar_width = 10
 scrollbar_min_size = 20
 
